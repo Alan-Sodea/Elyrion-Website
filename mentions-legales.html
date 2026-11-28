@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elýrion. | Mentions Légales</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --noir: #0A0A0A; --blanc: #FFFFFF; --anthracite: #2C2C2C; --or: #C09B5D; --font-titre: 'Playfair Display', serif; --font-texte: 'Montserrat', sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-texte); color: var(--anthracite); background-color: var(--blanc); line-height: 1.6; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        
+        header { position: fixed; top: 0; width: 100%; padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .logo { font-family: var(--font-titre); font-size: 1.8rem; font-weight: 600; color: var(--blanc); letter-spacing: 2px; }
+        .logo span { color: var(--or); }
+        .burger-menu { display: none; flex-direction: column; justify-content: space-between; width: 30px; height: 20px; cursor: pointer; z-index: 1001; }
+        .burger-menu span { display: block; height: 2px; width: 100%; background-color: var(--blanc); transition: all 0.3s ease; }
+        .burger-menu.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+        .burger-menu.active span:nth-child(2) { opacity: 0; }
+        .burger-menu.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+        .nav-links { display: flex; align-items: center; gap: 35px; }
+        nav ul { display: flex; gap: 35px; }
+        nav a { color: var(--blanc); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; transition: color 0.3s ease; position: relative; }
+        nav a::after { content: ''; position: absolute; width: 0; height: 1px; bottom: -5px; left: 0; background-color: var(--or); transition: width 0.3s ease; }
+        nav a:hover::after, nav a.active::after { width: 100%; }
+        nav a:hover, nav a.active { color: var(--or); }
+
+        .page-content { padding: 150px 5% 100px; max-width: 900px; margin: 0 auto; min-height: 80vh; }
+        .page-content h1 { font-family: var(--font-titre); font-size: 3rem; color: var(--noir); margin-bottom: 40px; }
+        .page-content h2 { font-family: var(--font-titre); font-size: 1.8rem; color: var(--noir); margin-top: 30px; margin-bottom: 15px; }
+        .page-content p { margin-bottom: 15px; }
+        
+        footer { background-color: var(--noir); color: var(--blanc); padding: 50px 5%; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--anthracite); font-size: 0.9rem; }
+        footer a { color: #888; transition: color 0.3s; }
+        footer a:hover { color: var(--or); }
+        
+        @media (max-width: 900px) {
+            .burger-menu { display: flex; }
+            .nav-links { position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; background-color: rgba(10, 10, 10, 0.98); flex-direction: column; justify-content: center; transition: right 0.4s ease; z-index: 1000; }
+            .nav-links.active { right: 0; }
+            nav ul { flex-direction: column; align-items: center; gap: 30px; }
+            nav a { font-size: 1.4rem; }
+            .page-content h1 { font-size: 2.5rem; }
+            footer { flex-direction: column; gap: 20px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">El<span>ý</span>rion<span>.</span></a>
+        <div class="burger-menu" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+        <div class="nav-links" id="navLinks">
+            <nav>
+                <ul>
+                    <li><a href="index.html" data-fr="Accueil" data-en="Home">Accueil</a></li>
+                    <li><a href="agence.html" data-fr="Agence" data-en="Agency">Agence</a></li>
+                    <li><a href="services.html" data-fr="Services" data-en="Services">Services</a></li>
+                    <li><a href="projets.html" data-fr="Projets" data-en="Projects">Projets</a></li>
+                    <li><a href="contact.html" data-fr="Contact" data-en="Contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-content">
+        <h1>Mentions Légales</h1>
+        
+        <h2>1. Éditeur du site</h2>
+        <p>Le site elyrion.com est édité par la société <strong>Elyrion</strong>, structure d'architecture et de construction.</p>
+        <p>Siège social : Yaoundé, Cameroun<br>Fondateurs : Yves SODEA & Joël KOUKEM<br>Email : Elyrion00@gmail.com<br>Téléphone : +237 671 69 51 45</p>
+        
+        <!-- <h2>2. Hébergement</h2> -->
+        <!-- <p>Le site est hébergé par [Nom de l'hébergeur], dont le siège social est situé à [Adresse de l'hébergeur].</p> -->
+        
+        <h2>2. Propriété intellectuelle</h2>
+        <p>L'ensemble de ce site relève de la législation internationale sur le droit d'auteur et la propriété intellectuelle. Tous les droits de reproduction sont réservés, y compris pour les documents téléchargeables et les représentations iconographiques et photographiques.</p>
+        
+        <h2>3. Crédits</h2>
+        <p>Design & Développement : Alan SODEA / Elyrion</p>
+    </section>
+
+    <footer>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <img src="./images/logo.png" alt="Elyrion Logo" style="height: 80px; width: auto; display: block;">
+            <div>&copy; 2024 Elýrion. <span data-fr="Tous droits réservés." data-en="All rights reserved.">Tous droits réservés.</span></div>
+        </div>
+        <div>
+            <a href="mentions-legales.html">Mentions Légales</a> &nbsp;|&nbsp; 
+            <a href="politique-confidentialite.html">Politique de Confidentialité</a>
+        </div>
+    </footer>
+    
+    <script>
+        function toggleMenu() { document.querySelector('.burger-menu').classList.toggle('active'); document.getElementById('navLinks').classList.toggle('active'); document.body.style.overflow = document.getElementById('navLinks').classList.contains('active') ? 'hidden' : ''; }
+    </script>
+</body>
+</html>

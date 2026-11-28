@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elýrion. | Services & Approche</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --noir: #0A0A0A;
+            --blanc: #FFFFFF;
+            --anthracite: #2C2C2C;
+            --gris-clair: #F5F5F5;
+            --or: #C09B5D;
+            --font-titre: 'Playfair Display', serif;
+            --font-texte: 'Montserrat', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-texte); color: var(--anthracite); background-color: var(--blanc); line-height: 1.6; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.2s; }
+        .reveal-delay-2 { transition-delay: 0.4s; }
+
+        .btn { display: inline-block; padding: 16px 35px; background-color: var(--or); color: var(--blanc); font-weight: 500; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.85rem; transition: all 0.3s ease; border: 1px solid var(--or); cursor: pointer; }
+        .btn:hover { background-color: transparent; color: var(--or); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(192, 155, 93, 0.2); }
+
+        header { position: fixed; top: 0; width: 100%; padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .logo { font-family: var(--font-titre); font-size: 1.8rem; font-weight: 600; color: var(--blanc); letter-spacing: 2px; }
+        .logo span { color: var(--or); }
+        
+        .burger-menu { display: none; flex-direction: column; justify-content: space-between; width: 30px; height: 20px; cursor: pointer; z-index: 1001; }
+        .burger-menu span { display: block; height: 2px; width: 100%; background-color: var(--blanc); transition: all 0.3s ease; }
+        .burger-menu.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+        .burger-menu.active span:nth-child(2) { opacity: 0; }
+        .burger-menu.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+        .nav-links { display: flex; align-items: center; gap: 35px; }
+        nav ul { display: flex; gap: 35px; }
+        nav a { color: var(--blanc); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; transition: color 0.3s ease; position: relative; }
+        nav a::after { content: ''; position: absolute; width: 0; height: 1px; bottom: -5px; left: 0; background-color: var(--or); transition: width 0.3s ease; }
+        nav a:hover::after, nav a.active::after { width: 100%; }
+        nav a:hover, nav a.active { color: var(--or); }
+        .lang-switch { display: flex; gap: 10px; color: var(--blanc); font-size: 0.9rem; }
+        .lang-switch span { cursor: pointer; transition: color 0.3s; }
+        .lang-switch span:hover, .lang-switch span.active { color: var(--or); }
+
+        .page-hero { height: 50vh; background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.9)), url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; display: flex; justify-content: center; align-items: center; color: var(--blanc); text-align: center; padding-top: 80px; }
+        .page-hero h1 { font-family: var(--font-titre); font-size: 4rem; font-weight: 400; letter-spacing: 1px; }
+
+        .services-section { padding: 120px 5%; text-align: center; max-width: 1400px; margin: 0 auto; }
+        .section-title { font-family: var(--font-titre); font-size: 2.8rem; color: var(--noir); margin-bottom: 70px; position: relative; font-weight: 400; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 2px; background-color: var(--or); margin: 20px auto 0; }
+        
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 40px; }
+        .service-card { display: flex; text-align: left; padding: 50px 40px; border: 1px solid #EAEAEA; transition: all 0.4s ease; background: var(--blanc); position: relative; overflow: hidden; }
+        .service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--or); transform: scaleY(0); transition: transform 0.4s ease; transform-origin: bottom; }
+        .service-card:hover { box-shadow: 0 20px 40px rgba(0,0,0,0.06); border-color: transparent; }
+        .service-card:hover::before { transform: scaleY(1); }
+        .service-icon { font-size: 2.8rem; color: var(--or); margin-right: 30px; transition: transform 0.4s ease; }
+        .service-card:hover .service-icon { transform: scale(1.1) rotate(-5deg); }
+        .service-content h3 { font-family: var(--font-titre); font-size: 1.6rem; color: var(--noir); margin-bottom: 15px; }
+        .service-content p { color: #555; font-size: 0.95rem; line-height: 1.7; margin-bottom: 15px; }
+
+        .methodology { padding: 120px 5%; background-color: var(--noir); color: var(--blanc); overflow: hidden; }
+        .methodology .section-title { color: var(--blanc); }
+        .timeline { position: relative; max-width: 1000px; margin: 0 auto; }
+        .timeline::after { content: ''; position: absolute; width: 2px; background-color: rgba(192, 155, 93, 0.3); top: 0; bottom: 0; left: 50%; margin-left: -1px; }
+        .timeline-item { padding: 20px 50px; position: relative; background-color: inherit; width: 50%; }
+        .timeline-item.left { left: 0; text-align: right; }
+        .timeline-item.right { left: 50%; text-align: left; }
+        .timeline-dot { position: absolute; width: 24px; height: 24px; right: -12px; top: 30px; background-color: var(--or); border: 5px solid var(--noir); border-radius: 50%; z-index: 1; transition: all 0.3s ease; box-shadow: 0 0 0 0 rgba(192, 155, 93, 0.7); }
+        .timeline-item:hover .timeline-dot { transform: scale(1.2); box-shadow: 0 0 0 8px rgba(192, 155, 93, 0.2); }
+        .timeline-item.right .timeline-dot { left: -12px; }
+        .timeline-content { padding: 30px; background-color: var(--anthracite); position: relative; border-radius: 4px; transition: transform 0.3s ease; border: 1px solid rgba(255,255,255,0.05); }
+        .timeline-item:hover .timeline-content { transform: translateY(-5px); }
+        .timeline-content h3 { font-family: var(--font-titre); font-size: 1.5rem; color: var(--or); margin-bottom: 15px; }
+        .timeline-content p { font-size: 0.95rem; color: #ccc; line-height: 1.6; }
+
+        .cta-section { padding: 120px 5%; text-align: center; background-color: var(--gris-clair); }
+        .cta-section h2 { font-family: var(--font-titre); font-size: 3rem; color: var(--noir); margin-bottom: 20px; font-weight: 400; }
+        .cta-section p { margin-bottom: 45px; font-size: 1.2rem; color: #555; }
+        
+        footer { background-color: var(--noir); color: var(--blanc); padding: 50px 5%; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--anthracite); font-size: 0.9rem; }
+        footer a { color: #888; transition: color 0.3s; }
+        footer a:hover { color: var(--or); }
+
+        @media (max-width: 1024px) { .services-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 900px) {
+            .page-hero h1 { font-size: 2.8rem; }
+            .service-card { flex-direction: column; text-align: center; padding: 40px 20px; }
+            .service-icon { margin: 0 0 20px 0; }
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 20px; }
+            .timeline-item.left, .timeline-item.right { left: 0; text-align: left; }
+            .timeline-dot { left: 19px !important; top: 30px; }
+            .burger-menu { display: flex; }
+            .nav-links { position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; background-color: rgba(10, 10, 10, 0.98); flex-direction: column; justify-content: center; transition: right 0.4s ease; z-index: 1000; }
+            .nav-links.active { right: 0; }
+            nav ul { flex-direction: column; align-items: center; gap: 30px; }
+            nav a { font-size: 1.4rem; }
+            footer { flex-direction: column; gap: 20px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">El<span>ý</span>rion<span>.</span></a>
+        <div class="burger-menu" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+        <div class="nav-links" id="navLinks">
+            <nav>
+                <ul>
+                    <li><a href="index.html" data-fr="Accueil" data-en="Home">Accueil</a></li>
+                    <li><a href="agence.html" data-fr="Agence" data-en="Agency">Agence</a></li>
+                    <li><a href="services.html" class="active" data-fr="Services" data-en="Services">Services</a></li>
+                    <li><a href="projets.html" data-fr="Projets" data-en="Projects">Projets</a></li>
+                    <li><a href="contact.html" data-fr="Contact" data-en="Contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="lang-switch"><span class="active" onclick="setLanguage('fr')">FR</span> | <span onclick="setLanguage('en')">EN</span></div>
+        </div>
+    </header>
+
+    <section class="page-hero reveal">
+        <h1 data-fr="Domaines d'intervention" data-en="Areas of Expertise">Domaines d'intervention</h1>
+    </section>
+
+    <section class="services-section reveal">
+        <h2 class="section-title" data-fr="Notre Savoir-Faire" data-en="Our Expertise">Notre Savoir-Faire</h2>
+        <p style="max-width: 800px; margin: 0 auto 60px auto; color: #555; font-size: 1.1rem;" data-fr="De la conception à la livraison, Elyrion accompagne chaque projet dans sa globalité : une approche intégrée qui limite les ruptures de responsabilité et garantit une cohérence de vision du premier trait à la dernière finition." 
+           data-en="From design to delivery, Elyrion supports each project as a whole: an integrated approach that limits breaks in responsibility and guarantees a coherence of vision from the first line to the last finish.">
+           De la conception à la livraison, Elyrion accompagne chaque projet dans sa globalité : une approche intégrée qui limite les ruptures de responsabilité et garantit une cohérence de vision du premier trait à la dernière finition.
+        </p>
+        
+        <div class="services-grid">
+            <div class="service-card reveal-delay-1">
+                <div class="service-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+                <div class="service-content">
+                    <h3 data-fr="Études et conception" data-en="Studies and design">Études et conception</h3>
+                    <p data-fr="Au cœur de notre pratique, cette phase transforme une intention en projet architectural abouti : esquisses, avant-projets, dossiers d'exécution avec la même exigence de rigueur et de sobriété qui caractérise chacune de nos réalisations." 
+                       data-en="At the heart of our practice, this phase transforms an intention into a successful architectural project: sketches, preliminary designs, execution files with the same requirement of rigor and sobriety that characterizes each of our achievements.">
+                       Au cœur de notre pratique, cette phase transforme une intention en projet architectural abouti : esquisses, avant-projets, dossiers d'exécution avec la même exigence de rigueur et de sobriété qui caractérise chacune de nos réalisations.
+                    </p>
+                </div>
+            </div>
+            <div class="service-card reveal-delay-1">
+                <div class="service-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                <div class="service-content">
+                    <h3 data-fr="Expertise foncière & Topographie" data-en="Land expertise & Topography">Expertise foncière & Topographie</h3>
+                    <p data-fr="Avant tout projet, la sécurisation du foncier reste une étape déterminante. Nous accompagnons nos clients dans l'analyse et la vérification de la situation foncière de leurs terrains, ainsi que dans les levés topographiques précis, condition préalable à toute implantation réussie." 
+                       data-en="Before any project, securing the land remains a crucial step. We support our clients in the analysis and verification of the land situation of their plots, as well as in precise topographical surveys, a prerequisite for any successful implantation.">
+                       Avant tout projet, la sécurisation du foncier reste une étape déterminante. Nous accompagnons nos clients dans l'analyse et la vérification de la situation foncière de leurs terrains, ainsi que dans les levés topographiques précis, condition préalable à toute implantation réussie.
+                    </p>
+                </div>
+            </div>
+            <div class="service-card reveal-delay-2">
+                <div class="service-icon"><i class="fa-solid fa-helmet-safety"></i></div>
+                <div class="service-content">
+                    <h3 data-fr="Construction et suivi de chantier" data-en="Construction and site supervision">Construction et suivi de chantier</h3>
+                    <p data-fr="Parce qu'un projet bien dessiné peut être trahi par une exécution approximative, nous assurons le suivi de chantier avec la même attention que celle portée à la conception : contrôle de la mise en œuvre, coordination des corps de métier, respect des délais et de la qualité d'exécution jusqu'à la livraison." 
+                       data-en="Because a well-drawn project can be betrayed by an approximate execution, we ensure site supervision with the same attention as that given to design: control of implementation, coordination of trades, compliance with deadlines and execution quality until delivery.">
+                       Parce qu'un projet bien dessiné peut être trahi par une exécution approximative, nous assurons le suivi de chantier avec la même attention que celle portée à la conception : contrôle de la mise en œuvre, coordination des corps de métier, respect des délais et de la qualité d'exécution jusqu'à la livraison.
+                    </p>
+                </div>
+            </div>
+            <div class="service-card reveal-delay-2">
+                <div class="service-icon"><i class="fa-solid fa-solar-panel"></i></div>
+                <div class="service-content">
+                    <h3 data-fr="Énergie & Environnement" data-en="Energy & Environment">Énergie & Environnement</h3>
+                    <p data-fr="Réalisation de forages d'eau, installation de panneaux solaires et essais géotechniques. Cette expertise s'inscrit en continuité directe de la démarche architecturale de l'entreprise, où l'intégration énergétique et la connaissance du sol sont pensées dès la conception plutôt qu'ajoutées a posteriori." 
+                       data-en="Water drilling, solar panel installation, and geotechnical testing. This expertise is a direct continuation of the company's architectural approach, where energy integration and soil knowledge are designed from the outset rather than added afterwards.">
+                       Réalisation de forages d'eau, installation de panneaux solaires et essais géotechniques. Cette expertise s'inscrit en continuité directe de la démarche architecturale de l'entreprise, où l'intégration énergétique et la connaissance du sol sont pensées dès la conception plutôt qu'ajoutées a posteriori.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="methodology reveal">
+        <h2 class="section-title" data-fr="Notre Méthodologie" data-en="Our Methodology">Notre Méthodologie</h2>
+        
+        <div class="timeline">
+            <div class="timeline-item left reveal-delay-1">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3 data-fr="1. L'Écoute & L'Analyse" data-en="1. Listening & Analysis">1. L'Écoute & L'Analyse</h3>
+                    <p data-fr="Tout commence par un échange. Nous prenons le temps de comprendre votre vision et d'analyser les contraintes du site (étude de sol, topographie) avant de poser le premier trait." 
+                       data-en="It all starts with a conversation. We take the time to understand your vision and analyze the site constraints (soil study, topography) before drawing the first line.">
+                       Tout commence par un échange. Nous prenons le temps de comprendre votre vision et d'analyser les contraintes du site (étude de sol, topographie) avant de poser le premier trait.
+                    </p>
+                </div>
+            </div>
+            <div class="timeline-item right reveal-delay-1">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3 data-fr="2. La Conception" data-en="2. Design">2. La Conception</h3>
+                    <p data-fr="Nos architectes traduisent vos idées en plans détaillés et en modélisations 3D. Nous itérons ensemble, dans le respect de la sobriété et de la justesse, jusqu'à ce que le projet vous corresponde parfaitement." 
+                       data-en="Our architects translate your ideas into detailed plans and 3D models. We iterate together, respecting sobriety and accuracy, until the project perfectly suits you.">
+                       Nos architectes traduisent vos idées en plans détaillés et en modélisations 3D. Nous itérons ensemble, dans le respect de la sobriété et de la justesse, jusqu'à ce que le projet vous corresponde parfaitement.
+                    </p>
+                </div>
+            </div>
+            <div class="timeline-item left reveal-delay-2">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3 data-fr="3. L'Ingénierie & L'Exécution" data-en="3. Engineering & Execution">3. L'Ingénierie & L'Exécution</h3>
+                    <p data-fr="Nos ingénieurs valident la faisabilité structurelle, optimisent les coûts et intègrent les solutions énergétiques. Le chantier démarre sous notre supervision constante pour une exécution impeccable." 
+                       data-en="Our engineers validate structural feasibility, optimize costs, and integrate energy solutions. Construction begins under our constant supervision for impeccable execution.">
+                       Nos ingénieurs valident la faisabilité structurelle, optimisent les coûts et intègrent les solutions énergétiques. Le chantier démarre sous notre supervision constante pour une exécution impeccable.
+                    </p>
+                </div>
+            </div>
+            <div class="timeline-item right reveal-delay-2">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3 data-fr="4. La Livraison" data-en="4. Delivery">4. La Livraison</h3>
+                    <p data-fr="Nous livrons un ouvrage clé en main, avec le niveau d'exigence défini en conception retrouvé intact dans chaque détail. La discrétion et la qualité sont au rendez-vous jusqu'à la remise des clés." 
+                       data-en="We deliver a turnkey building, with the level of requirement defined in design found intact in every detail. Discretion and quality are present until the handover of the keys.">
+                       Nous livrons un ouvrage clé en main, avec le niveau d'exigence défini en conception retrouvé intact dans chaque détail. La discrétion et la qualité sont au rendez-vous jusqu'à la remise des clés.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section reveal">
+        <h2 data-fr="Un projet en tête ?" data-en="Have a project in mind?">Un projet en tête ?</h2>
+        <p data-fr="Discutons de vos ambitions lors d'un premier échange offert." data-en="Let's discuss your ambitions during a free initial consultation.">Discutons de vos ambitions lors d'un premier échange offert.</p>
+        <a href="contact.html" class="btn" data-fr="Planifier un échange gratuit" data-en="Schedule a free consultation">Planifier un échange gratuit</a>
+    </section>
+
+    <footer>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <img src="./images/logo.png" alt="Elyrion Logo" style="height: 80px; width: auto; display: block;">
+            <div>&copy; 2024 Elýrion. <span data-fr="Tous droits réservés." data-en="All rights reserved.">Tous droits réservés.</span></div>
+        </div>
+        <div>
+            <a href="mentions-legales.html" data-fr="Mentions Légales" data-en="Legal Notice">Mentions Légales</a> &nbsp;|&nbsp; 
+            <a href="politique-confidentialite.html" data-fr="Politique de Confidentialité" data-en="Privacy Policy">Politique de Confidentialité</a>
+        </div>
+    </footer>
+
+    <script>
+        function setLanguage(lang) {
+            document.querySelectorAll('[data-fr]').forEach(el => {
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = el.getAttribute(`data-${lang}`);
+                else el.textContent = el.getAttribute(`data-${lang}`);
+            });
+            document.querySelectorAll('.lang-switch span').forEach(span => {
+                span.classList.remove('active');
+                if (span.textContent.toLowerCase() === lang) span.classList.add('active');
+            });
+        }
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            document.querySelectorAll('.reveal').forEach(reveal => {
+                if (reveal.getBoundingClientRect().top < windowHeight - 100) reveal.classList.add('active');
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+        function toggleMenu() {
+            document.querySelector('.burger-menu').classList.toggle('active');
+            document.getElementById('navLinks').classList.toggle('active');
+            document.body.style.overflow = document.getElementById('navLinks').classList.contains('active') ? 'hidden' : '';
+        }
+    </script>
+</body>
+</html>

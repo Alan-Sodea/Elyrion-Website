@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elýrion. | SAKAN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --noir: #0A0A0A; --blanc: #FFFFFF; --anthracite: #2C2C2C; --gris-clair: #F5F5F5; --or: #C09B5D; --font-titre: 'Playfair Display', serif; --font-texte: 'Montserrat', sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-texte); color: var(--anthracite); background-color: var(--blanc); line-height: 1.6; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.2s; }
+        .btn { display: inline-block; padding: 16px 35px; background-color: var(--or); color: var(--blanc); font-weight: 500; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.85rem; transition: all 0.3s ease; border: 1px solid var(--or); cursor: pointer; }
+        .btn:hover { background-color: transparent; color: var(--or); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(192, 155, 93, 0.2); }
+        
+        header { position: fixed; top: 0; width: 100%; padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .logo { font-family: var(--font-titre); font-size: 1.8rem; font-weight: 600; color: var(--blanc); letter-spacing: 2px; }
+        .logo span { color: var(--or); }
+        .burger-menu { display: none; flex-direction: column; justify-content: space-between; width: 30px; height: 20px; cursor: pointer; z-index: 1001; }
+        .burger-menu span { display: block; height: 2px; width: 100%; background-color: var(--blanc); transition: all 0.3s ease; }
+        .burger-menu.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+        .burger-menu.active span:nth-child(2) { opacity: 0; }
+        .burger-menu.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+        .nav-links { display: flex; align-items: center; gap: 35px; }
+        nav ul { display: flex; gap: 35px; }
+        nav a { color: var(--blanc); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; transition: color 0.3s ease; position: relative; }
+        nav a::after { content: ''; position: absolute; width: 0; height: 1px; bottom: -5px; left: 0; background-color: var(--or); transition: width 0.3s ease; }
+        nav a:hover::after, nav a.active::after { width: 100%; }
+        nav a:hover, nav a.active { color: var(--or); }
+        .lang-switch { display: flex; gap: 10px; color: var(--blanc); font-size: 0.9rem; }
+        .lang-switch span { cursor: pointer; transition: color 0.3s; }
+        .lang-switch span:hover, .lang-switch span.active { color: var(--or); }
+
+        .project-hero { height: 75vh; background: linear-gradient(rgba(10, 10, 10, 0.3), rgba(10, 10, 10, 0.8)), url('images/sakan-3.jpg') center/cover no-repeat; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 5% 80px; color: var(--blanc); position: relative; }
+        .project-hero-content { max-width: 900px; }
+        .project-hero .category { color: var(--or); text-transform: uppercase; letter-spacing: 3px; font-weight: 500; font-size: 0.9rem; margin-bottom: 20px; display: block; }
+        .project-hero h1 { font-family: var(--font-titre); font-size: 4.5rem; font-weight: 400; line-height: 1.1; margin-bottom: 15px; }
+        .project-hero p.subtitle { font-size: 1.2rem; font-weight: 300; color: #ddd; max-width: 600px; }
+
+        .project-details { padding: 120px 5%; display: flex; gap: 80px; max-width: 1400px; margin: 0 auto; align-items: flex-start; }
+        .project-story { flex: 1.5; }
+        .project-story h2 { font-family: var(--font-titre); font-size: 2.2rem; color: var(--noir); margin-bottom: 25px; font-weight: 400;}
+        .project-story h2:not(:first-child) { margin-top: 50px; }
+        .project-story p { margin-bottom: 20px; font-size: 1.05rem; color: #444; line-height: 1.8; text-align: justify; }
+        
+        .project-meta { flex: 1; background-color: var(--gris-clair); padding: 50px; border-top: 5px solid var(--or); position: sticky; top: 120px; }
+        .meta-item { margin-bottom: 30px; border-bottom: 1px solid #ddd; padding-bottom: 20px; }
+        .meta-item:last-child { margin-bottom: 0; border-bottom: none; padding-bottom: 0; }
+        .meta-item strong { display: block; font-size: 0.8rem; text-transform: uppercase; color: var(--or); letter-spacing: 2px; margin-bottom: 8px; }
+        .meta-item span { font-size: 1.1rem; font-weight: 500; color: var(--noir); line-height: 1.4; display: block; }
+
+        .project-gallery { padding: 0 5% 120px; max-width: 1400px; margin: 0 auto; }
+        .gallery-grid { display: grid; gap: 30px; }
+        .gallery-grid.multiple { grid-template-columns: repeat(2, 1fr); }
+        .gallery-item { height: 450px; background-color: #eee; overflow: hidden; position: relative; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+        .gallery-item:hover img { transform: scale(1.05); }
+        .gallery-item.full-width { grid-column: span 2; height: 600px; }
+
+        .testimonial { background-color: var(--noir); color: var(--blanc); padding: 100px 5%; text-align: center; }
+        .testimonial-content { max-width: 800px; margin: 0 auto; }
+        .testimonial i.quote-icon { font-size: 3rem; color: var(--or); margin-bottom: 30px; opacity: 0.5; }
+        .testimonial blockquote { font-family: var(--font-titre); font-size: 2rem; font-style: italic; line-height: 1.4; margin-bottom: 30px; }
+        .testimonial .client-name { font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; color: var(--or); }
+        .testimonial .client-title { font-size: 0.85rem; color: #aaa; margin-top: 5px; }
+
+        .next-project { display: block; height: 450px; background: linear-gradient(rgba(10,10,10,0.6), rgba(10,10,10,0.8)), url('images/african-1.jpg') center/cover no-repeat; display: flex; justify-content: center; align-items: center; text-align: center; color: var(--blanc); transition: all 0.5s ease; background-size: 100%; }
+        .next-project:hover { background-size: 110%; filter: brightness(1.2); }
+        .next-project h2 { font-family: var(--font-titre); font-size: 3rem; margin-bottom: 15px; font-weight: 400; }
+        .next-project p { text-transform: uppercase; letter-spacing: 3px; font-size: 0.9rem; color: var(--or); font-weight: 500; }
+        .next-project .arrow-icon { font-size: 2rem; margin-top: 20px; transition: transform 0.3s; }
+        .next-project:hover .arrow-icon { transform: translateX(20px); }
+
+        footer { background-color: var(--noir); color: var(--blanc); padding: 50px 5%; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--anthracite); font-size: 0.9rem; }
+        footer a { color: #888; transition: color 0.3s; }
+        footer a:hover { color: var(--or); }
+
+        @media (max-width: 1024px) { .project-hero h1 { font-size: 3.5rem; } .project-details { flex-direction: column; gap: 50px; } .project-meta { position: relative; top: 0; width: 100%; } }
+        @media (max-width: 900px) {
+            .project-hero h1 { font-size: 2.8rem; }
+            .gallery-grid.multiple { grid-template-columns: 1fr; }
+            .gallery-item.full-width { grid-column: span 1; height: 400px; }
+            .testimonial blockquote { font-size: 1.5rem; }
+            .next-project h2 { font-size: 2rem; }
+            .burger-menu { display: flex; }
+            .nav-links { position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; background-color: rgba(10, 10, 10, 0.98); flex-direction: column; justify-content: center; transition: right 0.4s ease; z-index: 1000; }
+            .nav-links.active { right: 0; }
+            nav ul { flex-direction: column; align-items: center; gap: 30px; }
+            nav a { font-size: 1.4rem; }
+            footer { flex-direction: column; gap: 20px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">El<span>ý</span>rion<span>.</span></a>
+        <div class="burger-menu" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+        <div class="nav-links" id="navLinks">
+            <nav><ul>
+                <li><a href="index.html" data-fr="Accueil" data-en="Home">Accueil</a></li>
+                <li><a href="agence.html" data-fr="Agence" data-en="Agency">Agence</a></li>
+                <li><a href="services.html" data-fr="Services" data-en="Services">Services</a></li>
+                <li><a href="projets.html" class="active" data-fr="Projets" data-en="Projects">Projets</a></li>
+                <li><a href="contact.html" data-fr="Contact" data-en="Contact">Contact</a></li>
+            </ul></nav>
+            <div class="lang-switch"><span class="active" onclick="setLanguage('fr')">FR</span> | <span onclick="setLanguage('en')">EN</span></div>
+        </div>
+    </header>
+
+    <section class="project-hero">
+        <div class="project-hero-content">
+            <span class="category" data-fr="Résidentiel" data-en="Residential">Résidentiel</span>
+            <h1>SAKAN</h1>
+            <p class="subtitle" data-fr="Une architecture cubique organisée autour d'un espace de prière silencieux." data-en="A cubic architecture organized around a silent prayer space.">Une architecture cubique organisée autour d'un espace de prière silencieux.</p>
+        </div>
+    </section>
+
+    <section class="project-details">
+        <div class="project-story reveal">
+            <h2 data-fr="La Genèse" data-en="The Genesis">La Genèse</h2>
+            <p data-fr="Ce projet n'est pas arrivé par la voie classique d'un appel d'offres. Il est né d'un lien de confiance : celui qui unissait le Directeur Général de l'entreprise à son propre mentor. Le brief initial tenait en quelques mots : un duplex moderne, épuré, et surtout un espace de prière à l'abri, dans le calme. Cette dernière exigence est rapidement devenue la clé de voûte de toute la réflexion architecturale. Concevoir pour un mentor, c'est concevoir sous un double regard : celui, exigeant, du maître d'ouvrage délégué, et celui, discret, du commanditaire final." 
+               data-en="This project did not come through the classic tender process. It was born from a bond of trust: the one that united the company's CEO to his own mentor. The initial brief was summed up in a few words: a modern, refined duplex, and above all a prayer space sheltered, in calm. This last requirement quickly became the keystone of the entire architectural reflection. Designing for a mentor means designing under a double gaze: the demanding one of the delegated project owner, and the discreet one of the final client.">
+               Ce projet n'est pas arrivé par la voie classique d'un appel d'offres. Il est né d'un lien de confiance : celui qui unissait le Directeur Général de l'entreprise à son propre mentor. Le brief initial tenait en quelques mots : un duplex moderne, épuré, et surtout un espace de prière à l'abri, dans le calme. Cette dernière exigence est rapidement devenue la clé de voûte de toute la réflexion architecturale. Concevoir pour un mentor, c'est concevoir sous un double regard : celui, exigeant, du maître d'ouvrage délégué, et celui, discret, du commanditaire final.
+            </p>
+            <h2 data-fr="La Stratégie de Conception" data-en="The Design Strategy">La Stratégie de Conception</h2>
+            <p data-fr="L'implantation du duplex sur ce terrain calme de Nsimalen repose sur une architecture cubique organisée en volumes simples et hiérarchisés, où le rez-de-chaussée s'ouvre largement sur la piscine et les espaces de vie extérieurs tandis que l'étage se referme progressivement pour préserver l'intimité familiale. Cette rigueur volumétrique se prolonge dans une palette chromatique strictement maîtrisée : 60% de gris pour installer le calme visuel, 30% de blanc pour capter la lumière et souligner les lignes du bâti, et 10% de brun pour apporter la touche chaleureuse." 
+               data-en="The implantation of the duplex on this quiet plot in Nsimalen is based on a cubic architecture organized in simple and hierarchical volumes, where the ground floor opens widely onto the pool and outdoor living spaces while the upper floor gradually closes to preserve family privacy. This volumetric rigor extends into a strictly controlled color palette: 60% gray to install visual calm, 30% white to capture light and underline the building's lines, and 10% brown to bring a warm touch.">
+               L'implantation du duplex sur ce terrain calme de Nsimalen repose sur une architecture cubique organisée en volumes simples et hiérarchisés, où le rez-de-chaussée s'ouvre largement sur la piscine et les espaces de vie extérieurs tandis que l'étage se referme progressivement pour préserver l'intimité familiale. Cette rigueur volumétrique se prolonge dans une palette chromatique strictement maîtrisée : 60% de gris pour installer le calme visuel, 30% de blanc pour capter la lumière et souligner les lignes du bâti, et 10% de brun pour apporter la touche chaleureuse.
+            </p>
+        </div>
+
+        <div class="project-meta reveal reveal-delay-1">
+            <div class="meta-item"><strong data-fr="Lieu" data-en="Location">Lieu</strong><span data-fr="Nsimalen, Yaoundé" data-en="Nsimalen, Yaoundé">Nsimalen, Yaoundé</span></div>
+            <div class="meta-item"><strong data-fr="Année" data-en="Year">Année</strong><span>2024</span></div>
+            <div class="meta-item"><strong data-fr="Programme" data-en="Program">Programme</strong><span data-fr="Duplex résidentiel" data-en="Residential duplex">Duplex résidentiel</span></div>
+            <div class="meta-item"><strong data-fr="Services Elyrion" data-en="Elyrion Services">Services Elyrion</strong><span data-fr="Architecture & Suivi de chantier" data-en="Architecture & Site supervision">Architecture & Suivi de chantier</span></div>
+        </div>
+    </section>
+
+    <section class="project-gallery reveal">
+        <div class="gallery-grid multiple">
+            <div class="gallery-item full-width">
+                <img src="images/sakan-1.jpg" alt="SAKAN Aerial">
+            </div>
+            <div class="gallery-item">
+                <img src="images/sakan-2.jpg" alt="SAKAN Entrée">
+            </div>
+            <div class="gallery-item">
+                <img src="images/sakan-3.jpg" alt="SAKAN Façade">
+            </div>
+            <div class="gallery-item full-width">
+                <img src="images/sakan-4.jpg" alt="SAKAN Piscine">
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonial reveal">
+        <div class="testimonial-content">
+            <i class="fa-solid fa-quote-left quote-icon"></i>
+            <blockquote data-fr=""Elyrion a su transformer une parcelle complexe en un véritable bijou architectural. Leur maîtrise des études de structures nous a permis d'optimiser les coûts tout en garantissant une qualité de finition irréprochable. L'espace de prière est d'une sérénité absolue.""
+                        data-en=""Elyrion knew how to transform a complex plot into a true architectural gem. Their mastery of structural engineering allowed us to optimize costs while guaranteeing irreproachable quality of finish. The prayer space is of absolute serenity."">
+                "Elyrion a su transformer une parcelle complexe en un véritable bijou architectural. Leur maîtrise des études de structures nous a permis d'optimiser les coûts tout en garantissant une qualité de finition irréprochable. L'espace de prière est d'une sérénité absolue."
+            </blockquote>
+            <div class="client-name">M. MAHAMAT Yaya</div>
+            <div class="client-title" data-fr="Propriétaire du Duplex SAKAN" data-en="Owner of SAKAN Duplex">Propriétaire du Duplex SAKAN</div>
+        </div>
+    </section>
+
+    <a href="projet-3.html" class="next-project reveal">
+        <div>
+            <p data-fr="Découvrir le prochain projet" data-en="Discover the next project">Découvrir le prochain projet</p>
+            <h2>The African Boulevard</h2>
+            <i class="fa-solid fa-arrow-right arrow-icon"></i>
+        </div>
+    </a>
+
+    <footer>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <img src="./images/logo.png" alt="Elyrion Logo" style="height: 80px; width: auto; display: block;">
+            <div>&copy; 2024 Elýrion. <span data-fr="Tous droits réservés." data-en="All rights reserved.">Tous droits réservés.</span></div>
+        </div>
+        <div>
+            <a href="mentions-legales.html" data-fr="Mentions Légales" data-en="Legal Notice">Mentions Légales</a> &nbsp;|&nbsp; 
+            <a href="politique-confidentialite.html" data-fr="Politique de Confidentialité" data-en="Privacy Policy">Politique de Confidentialité</a>
+        </div>
+    </footer>
+
+    <script>
+        function setLanguage(lang) { document.querySelectorAll('[data-fr]').forEach(el => { if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = el.getAttribute(`data-${lang}`); else el.textContent = el.getAttribute(`data-${lang}`); }); document.querySelectorAll('.lang-switch span').forEach(span => { span.classList.remove('active'); if (span.textContent.toLowerCase() === lang) span.classList.add('active'); }); }
+        const revealOnScroll = () => { const windowHeight = window.innerHeight; document.querySelectorAll('.reveal').forEach(reveal => { if (reveal.getBoundingClientRect().top < windowHeight - 100) reveal.classList.add('active'); }); };
+        window.addEventListener('scroll', revealOnScroll); revealOnScroll();
+        function toggleMenu() { document.querySelector('.burger-menu').classList.toggle('active'); document.getElementById('navLinks').classList.toggle('active'); document.body.style.overflow = document.getElementById('navLinks').classList.contains('active') ? 'hidden' : ''; }
+    </script>
+</body>
+</html>

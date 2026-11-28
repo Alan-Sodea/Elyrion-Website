@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elýrion. | L'Agence</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --noir: #0A0A0A;
+            --blanc: #FFFFFF;
+            --anthracite: #2C2C2C;
+            --gris-clair: #F5F5F5;
+            --or: #C09B5D;
+            --font-titre: 'Playfair Display', serif;
+            --font-texte: 'Montserrat', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-texte); color: var(--anthracite); background-color: var(--blanc); line-height: 1.6; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.2s; }
+
+        .btn { display: inline-block; padding: 16px 35px; background-color: var(--or); color: var(--blanc); font-weight: 500; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.85rem; transition: all 0.3s ease; border: 1px solid var(--or); cursor: pointer; }
+        .btn:hover { background-color: transparent; color: var(--or); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(192, 155, 93, 0.2); }
+
+        header { position: fixed; top: 0; width: 100%; padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .logo { font-family: var(--font-titre); font-size: 1.8rem; font-weight: 600; color: var(--blanc); letter-spacing: 2px; }
+        .logo span { color: var(--or); }
+        
+        .burger-menu { display: none; flex-direction: column; justify-content: space-between; width: 30px; height: 20px; cursor: pointer; z-index: 1001; }
+        .burger-menu span { display: block; height: 2px; width: 100%; background-color: var(--blanc); transition: all 0.3s ease; }
+        .burger-menu.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+        .burger-menu.active span:nth-child(2) { opacity: 0; }
+        .burger-menu.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+        .nav-links { display: flex; align-items: center; gap: 35px; }
+        nav ul { display: flex; gap: 35px; }
+        nav a { color: var(--blanc); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; transition: color 0.3s ease; position: relative; }
+        nav a::after { content: ''; position: absolute; width: 0; height: 1px; bottom: -5px; left: 0; background-color: var(--or); transition: width 0.3s ease; }
+        nav a:hover::after, nav a.active::after { width: 100%; }
+        nav a:hover, nav a.active { color: var(--or); }
+        .lang-switch { display: flex; gap: 10px; color: var(--blanc); font-size: 0.9rem; }
+        .lang-switch span { cursor: pointer; transition: color 0.3s; }
+        .lang-switch span:hover, .lang-switch span.active { color: var(--or); }
+
+        .page-hero { height: 50vh; background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.9)), url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; display: flex; justify-content: center; align-items: center; color: var(--blanc); text-align: center; padding-top: 80px; }
+        .page-hero h1 { font-family: var(--font-titre); font-size: 4rem; font-weight: 400; letter-spacing: 1px; }
+
+        .vision { padding: 120px 5%; display: flex; align-items: center; gap: 80px; max-width: 1400px; margin: 0 auto; }
+        .vision-content { flex: 1; }
+        .vision-content h2 { font-family: var(--font-titre); font-size: 2.8rem; color: var(--noir); margin-bottom: 25px; font-weight: 400; }
+        .vision-content p { margin-bottom: 25px; font-size: 1.1rem; color: #444; line-height: 1.8; text-align: justify; }
+        .vision-image { flex: 1; height: 600px; background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') center/cover no-repeat; position: relative; }
+        .vision-image::after { content: ''; position: absolute; top: -20px; right: -20px; bottom: 20px; left: 20px; border: 2px solid var(--or); z-index: -1; transition: all 0.4s ease; }
+
+        .quote-section { background-color: var(--gris-clair); padding: 80px 5%; text-align: center; }
+        .quote-section blockquote { font-family: var(--font-titre); font-size: 2rem; font-style: italic; color: var(--noir); max-width: 900px; margin: 0 auto; line-height: 1.5; }
+        .quote-section blockquote::before { content: '"'; color: var(--or); font-size: 4rem; line-height: 0; vertical-align: -20px; margin-right: 10px; }
+        .quote-section blockquote::after { content: '"'; color: var(--or); font-size: 4rem; line-height: 0; vertical-align: -20px; margin-left: 10px; }
+
+        .values { padding: 120px 5%; background-color: var(--noir); color: var(--blanc); text-align: center; }
+        .values h2 { font-family: var(--font-titre); font-size: 2.8rem; margin-bottom: 70px; font-weight: 400; }
+        .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; }
+        .value-card { padding: 50px 40px; border: 1px solid rgba(255,255,255,0.08); transition: all 0.4s ease; position: relative; overflow: hidden; }
+        .value-card:hover { border-color: var(--or); transform: translateY(-10px); background: rgba(255,255,255,0.02); }
+        .value-card i { font-size: 2.5rem; color: var(--or); margin-bottom: 25px; }
+        .value-card h3 { font-family: var(--font-titre); font-size: 1.6rem; margin-bottom: 15px; }
+        .value-card p { color: #bbb; font-size: 0.95rem; line-height: 1.7; }
+
+        .cta-section { padding: 120px 5%; text-align: center; background-color: var(--gris-clair); }
+        .cta-section h2 { font-family: var(--font-titre); font-size: 3rem; color: var(--noir); margin-bottom: 20px; font-weight: 400; }
+        .cta-section p { margin-bottom: 45px; font-size: 1.2rem; color: #555; }
+        
+        footer { background-color: var(--noir); color: var(--blanc); padding: 50px 5%; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--anthracite); font-size: 0.9rem; }
+        footer a { color: #888; transition: color 0.3s; }
+        footer a:hover { color: var(--or); }
+
+        @media (max-width: 1024px) {
+            .vision { flex-direction: column; gap: 40px; }
+            .vision-image { width: 100%; height: 400px; }
+            .vision-image::after { display: none; }
+        }
+        @media (max-width: 900px) {
+            .page-hero h1 { font-size: 2.8rem; }
+            .quote-section blockquote { font-size: 1.5rem; }
+            .burger-menu { display: flex; }
+            .nav-links { position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; background-color: rgba(10, 10, 10, 0.98); flex-direction: column; justify-content: center; transition: right 0.4s ease; z-index: 1000; }
+            .nav-links.active { right: 0; }
+            nav ul { flex-direction: column; align-items: center; gap: 30px; }
+            nav a { font-size: 1.4rem; }
+            footer { flex-direction: column; gap: 20px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">El<span>ý</span>rion<span>.</span></a>
+        <div class="burger-menu" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+        <div class="nav-links" id="navLinks">
+            <nav>
+                <ul>
+                    <li><a href="index.html" data-fr="Accueil" data-en="Home">Accueil</a></li>
+                    <li><a href="agence.html" class="active" data-fr="Agence" data-en="Agency">Agence</a></li>
+                    <li><a href="services.html" data-fr="Services" data-en="Services">Services</a></li>
+                    <li><a href="projets.html" data-fr="Projets" data-en="Projects">Projets</a></li>
+                    <li><a href="contact.html" data-fr="Contact" data-en="Contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="lang-switch"><span class="active" onclick="setLanguage('fr')">FR</span> | <span onclick="setLanguage('en')">EN</span></div>
+        </div>
+    </header>
+
+    <section class="page-hero reveal">
+        <h1 data-fr="L'Agence" data-en="The Agency">L'Agence</h1>
+    </section>
+
+    <section class="vision reveal">
+        <div class="vision-content">
+            <h2 data-fr="Présentation de l'entreprise." data-en="Company Presentation.">Présentation de l'entreprise.</h2>
+            <p data-fr="Le nom évoque une terre invisible, un territoire d'architecture rêvée entre la matière et la lumière, l'humain et le sacré. Fondée en 2024 par Yves SODEA et Joël KOUKEM, Elyrion est une structure d'architecture et de construction basée à Yaoundé." 
+               data-en="The name evokes an invisible land, a territory of dreamed architecture between matter and light, the human and the sacred. Founded in 2024 by Yves SODEA and Joël KOUKEM, Elyrion is an architecture and construction structure based in Yaoundé.">
+               Le nom évoque une terre invisible, un territoire d'architecture rêvée entre la matière et la lumière, l'humain et le sacré. Fondée en 2024 par Yves SODEA et Joël KOUKEM, Elyrion est une structure d'architecture et de construction basée à Yaoundé.
+            </p>
+            <p data-fr="Portée par une équipe pluridisciplinaire de douze collaborateurs, l'agence unit ses talents autour d'une même ambition : construire avec sens, élégance et technicité. En peu de temps, nous avons bâti notre légitimité sur la rigueur de notre démarche, le respect des réglementations et l'excellence de nos rendus." 
+               data-en="Supported by a multidisciplinary team of twelve collaborators, the agency unites its talents around the same ambition: to build with meaning, elegance, and technicality. In a short time, we have built our legitimacy on the rigor of our approach, compliance with regulations, and the excellence of our renderings.">
+               Portée par une équipe pluridisciplinaire de douze collaborateurs, l'agence unit ses talents autour d'une même ambition : construire avec sens, élégance et technicité. En peu de temps, nous avons bâti notre légitimité sur la rigueur de notre démarche, le respect des réglementations et l'excellence de nos rendus.
+            </p>
+            <p data-fr="Parce qu'un projet réussi dépasse le cadre du dessin, notre expertise technique nous permet d'accompagner nos clients jusqu'à la livraison concrète de leurs ambitions. À l'image des structures qui traversent les siècles, une architecture forte se mesure à la perfection de son exécution." 
+               data-en="Because a successful project goes beyond the drawing, our technical expertise allows us to support our clients until the concrete delivery of their ambitions. Like structures that cross the centuries, strong architecture is measured by the perfection of its execution.">
+               Parce qu'un projet réussi dépasse le cadre du dessin, notre expertise technique nous permet d'accompagner nos clients jusqu'à la livraison concrète de leurs ambitions. À l'image des structures qui traversent les siècles, une architecture forte se mesure à la perfection de son exécution.
+            </p>
+        </div>
+        <div class="vision-image reveal-delay-1"></div>
+    </section>
+
+    <section class="quote-section reveal">
+        <blockquote data-fr="La plus grande architecture est celle qui sait s'effacer devant l'usage. Car la discrétion est la plus haute forme d'élégance." 
+                    data-en="The greatest architecture is the one that knows how to fade before usage. Because discretion is the highest form of elegance.">
+            La plus grande architecture est celle qui sait s'effacer devant l'usage. Car la discrétion est la plus haute forme d'élégance.
+        </blockquote>
+    </section>
+
+    <section class="values reveal">
+        <h2 data-fr="Nos Valeurs" data-en="Our Values">Nos Valeurs</h2>
+        <div class="values-grid">
+            <div class="value-card reveal-delay-1">
+                <i class="fa-solid fa-compass-drafting"></i>
+                <h3 data-fr="Mission" data-en="Mission">Mission</h3>
+                <p data-fr="Concevoir des lieux qui dépassent leur simple fonction des espaces où l'usage rencontre le sens, où la matière et la lumière s'organisent pour élever ceux qui les habitent. Accompagner chaque client, du premier tracé à la dernière pierre." 
+                   data-en="Design places that go beyond their simple function spaces where use meets meaning, where matter and light organize themselves to elevate those who inhabit them. Support each client, from the first line to the last stone.">
+                   Concevoir des lieux qui dépassent leur simple fonction des espaces où l'usage rencontre le sens, où la matière et la lumière s'organisent pour élever ceux qui les habitent. Accompagner chaque client, du premier tracé à la dernière pierre.
+                </p>
+            </div>
+            <div class="value-card reveal-delay-1">
+                <i class="fa-solid fa-gem"></i>
+                <h3 data-fr="Vision" data-en="Vision">Vision</h3>
+                <p data-fr="Faire de l'architecture un acte durable une empreinte pensée non pour la mode du moment, mais pour résonner à travers les générations. Bâtir des œuvres qui ne se démodent pas, parce qu'elles n'ont jamais cherché à suivre leur temps, mais à le dépasser." 
+                   data-en="Make architecture a sustainable act a footprint designed not for the fashion of the moment, but to resonate through generations. Build works that do not go out of fashion, because they have never sought to follow their time, but to surpass it.">
+                   Faire de l'architecture un acte durable une empreinte pensée non pour la mode du moment, mais pour résonner à travers les générations. Bâtir des œuvres qui ne se démodent pas, parce qu'elles n'ont jamais cherché à suivre leur temps, mais à le dépasser.
+                </p>
+            </div>
+            <div class="value-card reveal-delay-2">
+                <i class="fa-solid fa-handshake"></i>
+                <h3 data-fr="Valeurs" data-en="Values">Valeurs</h3>
+                <p data-fr="Nous ne construisons pas des murs, nous construisons des seuils. Rien n'est juxtaposé au hasard : chaque projet cherche l'équilibre exact entre l'espace et l'usage, la forme et l'émotion, l'héritage et l'avenir. La grandeur ne se mesure pas à l'excès, mais à la justesse." 
+                   data-en="We don't build walls, we build thresholds. Nothing is juxtaposed at random: each project seeks the exact balance between space and use, form and emotion, heritage and future. Greatness is not measured by excess, but by accuracy.">
+                   Nous ne construisons pas des murs, nous construisons des seuils. Rien n'est juxtaposé au hasard : chaque projet cherche l'équilibre exact entre l'espace et l'usage, la forme et l'émotion, l'héritage et l'avenir. La grandeur ne se mesure pas à l'excès, mais à la justesse.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section reveal">
+        <h2 data-fr="Envie de travailler avec nous ?" data-en="Want to work with us?">Envie de travailler avec nous ?</h2>
+        <p data-fr="Discutons de vos ambitions lors d'un premier échange offert et sans engagement." data-en="Let's discuss your ambitions during a free initial consultation.">Discutons de vos ambitions lors d'un premier échange offert et sans engagement.</p>
+        <a href="contact.html" class="btn" data-fr="Planifier un échange gratuit" data-en="Schedule a free consultation">Planifier un échange gratuit</a>
+    </section>
+
+    <footer>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <img src="./images/logo.png" alt="Elyrion Logo" style="height: 80px; width: auto; display: block;">
+            <div>&copy; 2024 Elýrion. <span data-fr="Tous droits réservés." data-en="All rights reserved.">Tous droits réservés.</span></div>
+        </div>
+        <div>
+            <a href="mentions-legales.html" data-fr="Mentions Légales" data-en="Legal Notice">Mentions Légales</a> &nbsp;|&nbsp; 
+            <a href="politique-confidentialite.html" data-fr="Politique de Confidentialité" data-en="Privacy Policy">Politique de Confidentialité</a>
+        </div>
+    </footer>
+
+    <script>
+        function setLanguage(lang) {
+            document.querySelectorAll('[data-fr]').forEach(el => {
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = el.getAttribute(`data-${lang}`);
+                else el.textContent = el.getAttribute(`data-${lang}`);
+            });
+            document.querySelectorAll('.lang-switch span').forEach(span => {
+                span.classList.remove('active');
+                if (span.textContent.toLowerCase() === lang) span.classList.add('active');
+            });
+        }
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            document.querySelectorAll('.reveal').forEach(reveal => {
+                if (reveal.getBoundingClientRect().top < windowHeight - 100) reveal.classList.add('active');
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+        function toggleMenu() {
+            document.querySelector('.burger-menu').classList.toggle('active');
+            document.getElementById('navLinks').classList.toggle('active');
+            document.body.style.overflow = document.getElementById('navLinks').classList.contains('active') ? 'hidden' : '';
+        }
+    </script>
+</body>
+</html>
